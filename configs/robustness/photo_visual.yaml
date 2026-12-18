@@ -1,0 +1,4 @@
+name: photo_visual
+label: "Photograph subsample, continuous visual D1-D3"
+require: [D1_vis, D2_vis, D3_vis]
+dimension_columns: {D1: D1_vis, D2: D2_vis, D3: D3_vis}

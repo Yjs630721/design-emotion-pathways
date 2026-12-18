@@ -1,0 +1,15 @@
+{
+  "n_boot": 5000,
+  "failed": 0,
+  "statistics": [
+    "diff_a",
+    "diff_direct_nostalgia",
+    "diff_direct_immersion",
+    "diff_direct_restoration",
+    "diff_direct_pleasure",
+    "diff_indirect_nostalgia",
+    "diff_indirect_immersion",
+    "diff_indirect_restoration",
+    "diff_indirect_pleasure"
+  ]
+}

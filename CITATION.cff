@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+title: "design-emotion-pathways"
+type: software
+authors:
+  - name: "The design-emotion-pathways Authors"
+version: 0.1.0
+date-released: 2026-12-17
+license: MIT
+keywords:
+  - multilevel mediation
+  - user-generated content
+  - place identity
+  - rural tourism landscape

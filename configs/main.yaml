@@ -1,0 +1,79 @@
+# Main analysis. `{root}` resolves to data/ (real) or data/synthetic/ (synthetic).
+data: real
+seed: 2026
+outputs: outputs
+
+paths:
+  destinations: "{root}/raw/destinations.csv"
+  raw_posts: "{root}/raw/raw_posts.csv"
+  images: "{root}/raw/images"
+  image_manifest: "{root}/raw/image_manifest.csv"
+  expert_ratings: "{root}/raw/expert_ratings.csv"
+  expert_groups: "{root}/raw/expert_groups.csv"
+  coder_validation: "{root}/raw/coder_validation.csv"
+  coder_epi: "{root}/raw/coder_epi.csv"
+  coder_probes: "{root}/raw/coder_probes.csv"
+  clip_scores: "{root}/raw/clip_scores.csv"            # read when visual.backend = precomputed
+  replay_source: "{root}/raw/synthetic_responses.jsonl"  # read when annotation.backend = replay
+  eligible_destinations: "{root}/processed/eligible_destinations.csv"
+  entries: "{root}/processed/entries.csv"
+  screening_log: "{root}/processed/screening_log.csv"
+  images_usable: "{root}/processed/images_usable.csv"
+  annotation_cache: "{root}/processed/annotation_cache.jsonl"
+  entries_annotated: "{root}/processed/entries_annotated.csv"
+  image_scores: "{root}/processed/image_scores.csv"
+  image_features: "{root}/processed/image_features.csv"
+  visual_entry: "{root}/processed/visual_entry.csv"
+  emotion_dictionary: "{root}/processed/emotion_dictionary.csv"
+  epi_check_sample: "{root}/processed/epi_check_sample.csv"
+
+sites:
+  reference_date: "2026-09-30"   # end of the collection window
+  min_years: 3
+  min_posts: 100
+
+screening: default     # bundled rules in design_emotion/resources/screening.yaml
+codebook: default
+lexicon: default
+probes: default
+
+annotation:
+  backend: openai      # openai | replay
+  model: gpt-4.1-2025-04-14
+  temperature: 0.2
+  runs: 3
+
+visual:
+  backend: clip        # clip | precomputed
+  device: cpu
+
+panel:
+  alpha: 0.05
+  agreement_threshold: 0.75
+
+validation:
+  n_sample: 600
+  epi_per_group: 200
+  epi_sample: coder_file   # coder_file = entries in coder_epi.csv, grouped by the current annotation; draw = new 200/200 sample
+  probe_top_k: 20
+
+model:
+  lmm_method: reml     # ML is used for the likelihood ratio test
+  gh_nodes: 30         # Gauss-Hermite nodes for path a
+  level: 0.95
+  alpha: 0.05
+  merge_threshold: 0.85
+  controls: {length: true, length_transform: ln, photo: true, year: true, platform: true}
+  # length_transform: ln = ln(characters) | logz = standardized ln(1 + characters) | z | raw
+
+bootstrap:
+  n: 5000
+  level: 0.95
+  n_jobs: 1            # worker processes; results do not depend on this value
+
+robustness:
+  - configs/robustness/platform_ctrip.yaml
+  - configs/robustness/platform_mafengwo.yaml
+  - configs/robustness/platform_dianping.yaml
+  - configs/robustness/photo_visual.yaml
+  - configs/robustness/dictionary_emotion.yaml

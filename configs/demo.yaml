@@ -1,0 +1,21 @@
+# Small, fast run on synthetic data. Inherits everything else from main.yaml.
+base: main.yaml
+data: synthetic
+
+annotation:
+  backend: replay      # simulated model responses written by the synthetic generator
+
+visual:
+  backend: precomputed # simulated probe scores written by the synthetic generator
+
+synthetic:
+  n_destinations: 45
+  entries_mean: 70
+  entries_min: 45
+  entries_max: 100
+
+validation:
+  epi_sample: draw         # synthetic data: draw the 200/200 sample from the annotations
+
+bootstrap:
+  n: 99

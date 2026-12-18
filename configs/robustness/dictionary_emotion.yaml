@@ -1,0 +1,7 @@
+name: dictionary_emotion
+label: "Dictionary-based emotion scores"
+outcome_columns:
+  nostalgia: nostalgia_dict
+  immersion: immersion_dict
+  restoration: restoration_dict
+  pleasure: pleasure_dict
