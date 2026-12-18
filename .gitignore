@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Outputs (reported results are committed; other run-time outputs are ignored)
+outputs/*
+!outputs/.gitkeep
+!outputs/results/
+!outputs/robustness/
+!outputs/exp_indirect_robustness/
+!outputs/exp_ordinal/
+
+# Raw data (never committed); the derived analysis table in data/processed/ is committed
+data/raw/
+data/processed/annotation_cache.jsonl
+
+# Generated synthetic data (rebuilt by `make demo`)
+data/synthetic/raw/
+data/synthetic/processed/
+
+# Model artifacts and credentials
+*.pt
+*.ckpt
+*.h5
+.env
