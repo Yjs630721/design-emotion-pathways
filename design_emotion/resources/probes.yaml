@@ -1,0 +1,12 @@
+# Template presence / absence text probes for zero-shot CLIP scoring of the sensory-aesthetic dimensions.
+model: openai/clip-vit-large-patch14
+probes:
+  D1:
+    presence: "a close-up photo of local stone, timber, rammed earth or hand-crafted surfaces with visible texture"
+    absence: "a photo with smooth modern surfaces and no visible natural material texture"
+  D2:
+    presence: "a photo of a village scene with harmonious color, warm light and lush planting"
+    absence: "a dull photo with no planting, flat lighting and no notable color composition"
+  D3:
+    presence: "a photo of running water, bamboo, touchable stone or open fields that invite hearing, smell and touch"
+    absence: "a photo of a sealed indoor space with no water, plants or touchable natural elements"

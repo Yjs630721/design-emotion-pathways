@@ -1,0 +1,153 @@
+# Template coding manual; `design_emotion/annotation/codebook.py` inserts it into the annotation prompt.
+# Each variable: definition, three positive examples, three negative examples, borderline rules.
+# Examples are English renderings of the kind of sentence found in Chinese travel posts.
+version: 1
+instructions: >
+  You are coding one public travel post about a rural tourism destination. For each variable
+  below, decide from the post text only. Binary variables take 0 (not mentioned) or 1
+  (mentioned). Emotional variables take an intensity from 0 (absent) to 3 (strong).
+  Return a single JSON object with exactly the listed keys and integer values, and nothing else.
+variables:
+  D1:
+    type: binary
+    name: Local materials and texture
+    definition: Locally sourced materials, traditional craft techniques, and their surface qualities that are directly perceptible as visual or tactile characteristics of the place.
+    positive:
+      - The old bluestone paving is worn smooth and cool underfoot.
+      - Rammed-earth walls with straw still visible in the surface.
+      - The bamboo-woven railings were clearly made by hand.
+    negative:
+      - The hotel room was clean and the bed was comfortable.
+      - Parking was easy to find near the entrance.
+      - There is a new glass viewing deck, nothing special.
+    borderline: Code 1 only when a material or its surface is described; generic praise of "old buildings" without material or texture is 0.
+  D2:
+    type: binary
+    name: Color, light, and vegetation composition
+    definition: Architectural and landscape color, natural and artificial light, and planting that together form the overall visual setting.
+    positive:
+      - Yellow rapeseed fields against the grey roofs.
+      - At dusk the lanterns along the lane turn everything warm.
+      - Terraced tea bushes in every shade of green.
+    negative:
+      - We ate local fish and it was spicy.
+      - The ticket was 60 yuan per person.
+      - Signs explain the history of the clan hall.
+    borderline: Weather alone ("it was sunny") is 0 unless it is described as shaping the look of the setting.
+  D3:
+    type: binary
+    name: Multisensory environmental design
+    definition: Sound, scent, touch, and other non-visual cues that strengthen direct perception of the setting.
+    positive:
+      - You hear the stream under the boardwalk the whole way.
+      - The lane smells of osmanthus and wood smoke.
+      - We dipped our hands in the cold spring channel.
+    negative:
+      - The photos turned out beautiful.
+      - Too many visitors on the weekend.
+      - The guide spoke very fast.
+    borderline: Food taste is 0 unless it is tied to the setting (for example, tasting tea in the field where it grows).
+  D4:
+    type: binary
+    name: Local cultural symbols and visual identity
+    definition: Regionally distinctive lettering, graphics, implement forms, and traditional patterns rendered as recognizable cultural signs.
+    positive:
+      - Every door has the local folk cut-out pattern painted on it.
+      - The signage uses the old county calligraphy style.
+      - Millstone shapes repeated as a motif in the square.
+    negative:
+      - A large shopping street with chain stores.
+      - The village is surrounded by mountains.
+      - Our homestay host was friendly.
+    borderline: A logo or brand mark without local reference is 0.
+  D5:
+    type: binary
+    name: Historical memory and productive-life narrative
+    definition: Scenes, installations, text, and spatial nodes that present local history, agricultural production, and community life.
+    positive:
+      - The restored granary shows how the commune stored grain.
+      - Wall texts tell the story of the salt porters who lived here.
+      - An old oil press is displayed with the family who ran it.
+    negative:
+      - The cafe had good coffee.
+      - Night views are nice for photos.
+      - It took two hours by car.
+    borderline: A single dated plaque counts only when it tells what happened, not just a year.
+  D6:
+    type: binary
+    name: Participatory cultural experience space
+    definition: Spaces and facilities that can be entered, operated, or completed jointly, turning local culture from an object of viewing into a process of experience.
+    positive:
+      - We made our own tofu in the workshop.
+      - Kids can try the treadle water wheel.
+      - Joined the villagers' evening dance in the square.
+    negative:
+      - We watched a performance from the seats.
+      - Bought some souvenirs at the gate.
+      - Walked around for an hour.
+    borderline: Passive viewing of a performance is 0; joining in or operating something is 1.
+  EPI:
+    type: binary
+    name: Expressed place identity
+    definition: A statement in which the writer relates the destination to the self through familiarity, personal memory, or self-definition.
+    positive:
+      - It felt like coming back to my grandmother's village.
+      - This is the kind of place I belong to.
+      - Walking here I remembered summers from my childhood.
+    negative:
+      - A nice place for a day trip.
+      - Recommended for families with children.
+      - The scenery is beautiful.
+    borderline: Intention to return alone is 0 unless tied to familiarity, memory, or self.
+  nostalgia:
+    type: graded
+    name: Nostalgia
+    definition: Longing or warmth toward the past, old times, or one's own earlier life evoked by the place.
+    positive:
+      - It made me miss the old days so much.
+      - Like stepping back into my childhood.
+      - A warm, wistful feeling all afternoon.
+    negative:
+      - Everything is brand new and modern.
+      - Fun for the kids.
+      - Very relaxing.
+    borderline: Score 1 for a passing mention, 2 for a clear statement, 3 for an emphatic or repeated statement.
+  immersion:
+    type: graded
+    name: Immersion
+    definition: Absorption in the setting, losing track of time or of everyday concerns.
+    positive:
+      - I completely forgot the time.
+      - Felt fully drawn into the scene.
+      - As if the outside world did not exist.
+    negative:
+      - We left after twenty minutes.
+      - It was crowded and noisy.
+      - Nice but ordinary.
+    borderline: Score by intensity as for nostalgia.
+  restoration:
+    type: graded
+    name: Restoration
+    definition: Recovery from stress or fatigue, feeling calmer or refreshed.
+    positive:
+      - All my stress just melted away.
+      - So peaceful, I feel recharged.
+      - A healing weekend.
+    negative:
+      - Tiring to walk up the hill.
+      - Exciting rides.
+      - Busy schedule all day.
+    borderline: Score by intensity as for nostalgia.
+  pleasure:
+    type: graded
+    name: Pleasure
+    definition: Enjoyment, happiness, or delight during the visit.
+    positive:
+      - Had a really happy day.
+      - Loved it, so much fun.
+      - Delightful from start to finish.
+    negative:
+      - Disappointing overall.
+      - Not worth the trip.
+      - Neutral experience.
+    borderline: Score by intensity as for nostalgia.

@@ -1,0 +1,48 @@
+# Illustrative emotion lexicon for dictionary-based scoring (Chinese terms, weight 1 unless set).
+#
+# The reported robustness check used the Affective Lexicon Ontology of Dalian University of
+# Technology (DUTIR, release of 3 August 2021; Xu et al., 2008, Journal of the China Society for
+# Scientific and Technical Information 27(2): 180-185), which is not redistributed here. To rerun
+# it, obtain DUTIR from its maintainers and build a lexicon file in this format with:
+#   nostalgia   <- category PF (longing) plus four domain terms
+#   immersion   <- a self-built class of 120 absorption and flow terms (DUTIR has no such category)
+#                  plus four domain terms
+#   restoration <- category PE (ease) plus four domain terms
+#   pleasure    <- category PA (joy) plus four domain terms
+# then point `lexicon:` in configs/main.yaml to that file. Scoring rule (used below as well):
+# counted terms 0/1/2/>=3 -> 0/1/2/3; a term is not counted when a negator ends within the three
+# preceding characters, and the window does not cross punctuation.
+negators: ["不", "没", "没有", "未", "并非"]
+negation_window: 3
+stop_at_punctuation: true
+thresholds: [1, 2, 3]   # weighted hits >= t map to scores 1, 2, 3
+emotions:
+  nostalgia:
+    怀念: 1
+    怀旧: 1
+    回忆: 1
+    小时候: 1
+    童年: 1
+    旧时光: 1
+    想起: 1
+  immersion:
+    沉浸: 1
+    忘了时间: 1
+    入迷: 1
+    身临其境: 1
+    流连忘返: 1
+    投入: 1
+  restoration:
+    放松: 1
+    治愈: 1
+    宁静: 1
+    安静: 1
+    解压: 1
+    舒心: 1
+  pleasure:
+    开心: 1
+    快乐: 1
+    愉快: 1
+    喜欢: 1
+    好玩: 1
+    满意: 1

@@ -1,0 +1,9 @@
+# Template rules for screening raw posts. Terms are matched as substrings.
+window:
+  start: "2023-10-01"
+  end: "2026-09-30"
+transactional: ["订单", "退款", "价格", "付款", "退票", "发票"]
+promotional: ["优惠券", "加微信", "vx", "点击链接", "http://", "https://", "代购", "团购价"]
+# Words indicating an experience of the destination; a post with none of them is not about the visit.
+experience: ["村", "古镇", "风景", "景色", "小巷", "石", "老", "体验", "感觉", "走", "看", "玩", "住", "拍"]
+min_chars: 8
